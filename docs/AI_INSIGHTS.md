@@ -13,11 +13,11 @@ This repository holds the v1 specification. It does not contain application sour
 ## 2. Recurring Pitfalls
 
 *   **Counts**: Do not copy scenario totals from this file without recounting `Scenario:` headings in the spec.
-*   **Dependencies**: This repository has no `requirements.txt` or other dependency manifest. Do not assume one exists.
+*   **Dependencies**: As of the [README](../README.md) scope statement — this repository holds the v1 specification and does not yet include a runnable implementation — there is no `requirements.txt` or other dependency manifest. Do not assume one exists.
 
 ## 3. Workflow Nuances
 
-*   **Verification**: This repository has no test runner (`pytest`) and no `verify.yml`. Verify claims against `docs/specs/v1-bdd-specs.md` and the files in the tree.
+*   **Verification**: As of that same scope, this repository has no test runner (`pytest`) and no `verify.yml`. Verify claims against `docs/specs/v1-bdd-specs.md` and the files in the tree.
 
 ---
 
