@@ -1,18 +1,23 @@
 # Project AI Insights (Long-Term Memory)
 
 ## Purpose
-This document serves as the **Long-Term Memory** for AI agents working on **nebulus-conductor**. It captures project-specific behavioral nuances, recurring pitfalls, and architectural decisions that are not strictly "rules" (in `AI_DIRECTIVES.md`) but are critical for maintaining continuity.
+
+This document is long-term memory for agents working on nebulus-conductor. We keep project-specific decisions and pitfalls here.
+
+This repository holds the v1 specification. It does not contain application source, a dependency manifest, or tests.
 
 ## 1. Architectural Patterns
 
-*   **Artifacts**: Always update `task.md` before tool calls when starting a new phase.
+*   **Artifacts**: The specified behavior lives in `docs/specs/v1-bdd-specs.md`. Summaries in this file must be checked against that spec and the files actually in the tree.
 
 ## 2. Recurring Pitfalls
-*   **Testing**: Do not assume tests pass; always checking logs.
-*   **Dependencies**: Check `requirements.txt` before adding new libraries.
+
+*   **Counts**: Do not copy scenario totals from this file without recounting `Scenario:` headings in the spec.
+*   **Dependencies**: This repository has no `requirements.txt` or other dependency manifest. Do not assume one exists.
 
 ## 3. Workflow Nuances
-*   **Verification**: Trust the test runner (`pytest` or `verify.yml`) over your assumptions.
+
+*   **Verification**: This repository has no test runner (`pytest`) and no `verify.yml`. Verify claims against `docs/specs/v1-bdd-specs.md` and the files in the tree.
 
 ---
 
@@ -23,12 +28,12 @@ This document serves as the **Long-Term Memory** for AI agents working on **nebu
 
 ### What was written
 
-Full Gherkin BDD specification for nebulus-conductor v1. Covers 6 features with 34 scenarios total:
+Full Gherkin BDD specification for nebulus-conductor v1. Covers 6 features with 36 scenarios total:
 
 | Feature | Scenarios |
 |---------|-----------|
 | Pre-Invocation Policy Gate | 7 (including concurrent eval, malformed request, no-match default-deny, fail-closed) |
-| Data Classification | 5 (L1/L2/L3 classification, false-positive override flow) |
+| Data Classification | 6 (L1/L2/L3 classification, false-positive override flow) |
 | Agent Registration | 7 (duplicate, deregistration, expiry, revocation, unapproved sponsor) |
 | Audit Trail | 6 (log-after-exec, log-on-block, unavailable=fail-closed, execution failure event, tamper-evident) |
 | Policy Management | 6 (startup errors, empty policy, hot-reload, invalid hot-reload) |
@@ -37,10 +42,10 @@ Full Gherkin BDD specification for nebulus-conductor v1. Covers 6 features with 
 ### Key architectural decisions encoded
 
 1. **Default-deny** — anything not explicitly permitted is blocked; no permissive fallback
-2. **Fail-closed** — any eval error, audit log failure, or policy load failure results in all traffic blocked (configurable via `policy.fail_behavior`)
+2. **Fail-closed** — an eval error or audit log failure blocks the request (configurable via `policy.fail_behavior`). AD-02 also lists a policy load failure as fail-closed, but the Policy Management scenarios are more specific: a missing or invalid policy file refuses to start, and an invalid hot-reload keeps the previous policy.
 3. **HTTP on localhost only** — REST API transport, no external network binding in v1
 4. **Authority scope hierarchy** — `global > organization > domain > local`
-5. **request_hash** — SHA-256 of full request payload minus L3 content (defined in spec as a comment)
+5. **request_hash** — SHA-256 of the full request payload, excluding L3 content prior to hashing (defined in the spec's supporting decisions and in the audit-trail scenarios)
 6. **Hot-reload interval** — configurable via `policy.reload_interval`, default 30s
 
 ### Notable design choices in the spec
